@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>برنامه یادگیری زبان - از B1 به C1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font/dist/font-face.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Vazir", sans-serif;
+        background: linear-gradient(135deg, #4c1d95, #1e40af);
+        color: #1f2937;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-fadeInUp {
+        animation: fadeInUp 0.6s ease-out;
+      }
+      .animate-scaleIn {
+        animation: scaleIn 0.5s ease-out;
+      }
+
+      .card {
+        transition: all 0.3s ease;
+        transform: perspective(1000px) rotateX(0deg);
+      }
+
+      .card:hover {
+        transform: perspective(1000px) rotateX(2deg) translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .progress-bar {
+        background: #e5e7eb;
+        border-radius: 9999px;
+        height: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        background: linear-gradient(to right, #8b5cf6, #3b82f6);
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 1s ease-in-out;
+      }
+
+      .btn-primary {
+        background: linear-gradient(to right, #8b5cf6, #3b82f6);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(to right, #7c3aed, #2563eb);
+        transform: scale(1.05);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .toggle-btn {
+        transition: color 0.3s ease;
+      }
+      .toggle-btn:hover {
+        color: #8b5cf6;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header
+      class="bg-gradient-to-r from-purple-900 to-indigo-800 text-white py-12 px-4 text-center shadow-2xl"
+    >
+      <h1 class="text-4xl md:text-5xl font-bold animate-fadeInUp">
+        برنامه یادگیری زبان انگلیسی
+      </h1>
+      <p class="mt-3 text-lg md:text-xl animate-fadeInUp">
+        از سطح B1 به C1 در یک سال با 3 ساعت تمرین روزانه
+      </p>
+    </header>
+
+    <nav
+      class="max-w-6xl mx-auto my-8 flex flex-wrap justify-center gap-4 px-4"
+    >
+      <button
+        onclick="showSection('daily')"
+        class="btn-primary text-white px-6 py-3 rounded-full text-lg font-medium animate-scaleIn"
+      >
+        برنامه روزانه
+      </button>
+      <button
+        onclick="showSection('weekly')"
+        class="btn-primary text-white px-6 py-3 rounded-full text-lg font-medium animate-scaleIn"
+      >
+        برنامه هفتگی
+      </button>
+      <button
+        onclick="showSection('resources')"
+        class="btn-primary text-white px-6 py-3 rounded-full text-lg font-medium animate-scaleIn"
+      >
+        منابع
+      </button>
+      <button
+        onclick="showSection('progress')"
+        class="btn-primary text-white px-6 py-3 rounded-full text-lg font-medium animate-scaleIn"
+      >
+        پیشرفت
+      </button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8 mb-12">
+      <section id="daily" class="animate-fadeInUp">
+        <h2
+          class="text-3xl font-bold text-purple-800 border-b-4 border-purple-200 pb-3 mb-8"
+        >
+          برنامه روزانه (3 ساعت)
+        </h2>
+        <div class="space-y-8">
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-book-open mr-3 text-purple-600"></i> 15 دقیقه:
+              واژگان
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: یادگیری 10-15 لغت جدید در روز با تمرکز بر موضوعات آکادمیک
+              (مثل محیط زیست، تکنولوژی).
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('vocab-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="vocab-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>یک موضوع هفتگی انتخاب کنید (مثل "پایداری محیطی").</li>
+                  <li>
+                    10-15 لغت مرتبط از کتاب
+                    <strong
+                      >English Vocabulary in Use (Upper-Intermediate)</strong
+                    >
+                    یا وب‌سایت <strong>Vocabulary.com</strong> پیدا کنید.
+                  </li>
+                  <li>
+                    برای هر لغت:
+                    <ul class="list-circle pr-8 mt-2">
+                      <li>
+                        معنی را از <strong>Cambridge Dictionary</strong> چک
+                        کنید.
+                      </li>
+                      <li>
+                        تلفظ را با گوش دادن به دیکشنری یا اپ
+                        <strong>Forvo</strong> تمرین کنید.
+                      </li>
+                      <li>
+                        یک جمله بنویسید (مثال: "Renewable energy sources are
+                        crucial for sustainability.").
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    لغات را در اپ <strong>Anki</strong> وارد کنید و هر روز 5
+                    دقیقه مرور کنید.
+                  </li>
+                  <li>
+                    در پایان روز، 3 لغت را در یک پاراگراف کوتاه به کار ببرید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> لغت "mitigate": معنی (کاهش دادن)، تلفظ
+                  (/ˈmɪtɪɡeɪt/)، جمله: "We must mitigate the effects of climate
+                  change."
+                </p>
+                <p>
+                  <strong>منابع:</strong> English Vocabulary in Use, Anki,
+                  Quizlet, Merriam-Webster
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-pen-alt mr-3 text-purple-600"></i> 15 دقیقه:
+              گرامر
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: تسلط بر ساختارهای پیچیده گرامری سطح C1.
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('grammar-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="grammar-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>
+                    یک موضوع گرامری انتخاب کنید (مثل Inversion: "Never have I
+                    seen such a beautiful sunset").
+                  </li>
+                  <li>
+                    توضیحات را از
+                    <strong>English Grammar in Use: Advanced</strong> یا
+                    <strong>Destination C1 & C2</strong> بخوانید.
+                  </li>
+                  <li>
+                    5-10 تمرین از کتاب یا وب‌سایت
+                    <strong>Perfect English Grammar</strong> حل کنید.
+                  </li>
+                  <li>3 جمله با ساختار جدید بنویسید و بلند بخوانید.</li>
+                  <li>
+                    اشتباهات را با ابزار <strong>Grammarly</strong> یا یک معلم
+                    بررسی کنید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> برای "Mixed Conditionals": "If I had
+                  studied harder (past), I would be fluent now (present)."
+                </p>
+                <p>
+                  <strong>منابع:</strong> English Grammar in Use, Perfect
+                  English Grammar, GrammarBank
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-headphones mr-3 text-purple-600"></i> 45 دقیقه:
+              گوش دادن
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: بهبود درک شنیداری برای متون پیچیده و مکالمات طبیعی.
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('listening-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="listening-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>
+                    یک پادکست یا ویدئو (مثل
+                    <strong>BBC 6 Minute English</strong> یا
+                    <strong>TED Talks</strong>) انتخاب کنید.
+                  </li>
+                  <li>
+                    10 دقیقه بدون زیرنویس گوش کنید و ایده اصلی را یادداشت کنید.
+                  </li>
+                  <li>
+                    10 دقیقه با زیرنویس انگلیسی گوش کنید و لغات/عبارات جدید را
+                    یادداشت کنید.
+                  </li>
+                  <li>
+                    10 دقیقه یک بخش 3-5 دقیقه‌ای را برای Dictation (نوشتن کلمه
+                    به کلمه) انتخاب کنید.
+                  </li>
+                  <li>
+                    15 دقیقه خلاصه‌ای 3-5 جمله‌ای بنویسید یا به صورت شفاهی توضیح
+                    دهید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> پادکست "The English We Speak"، عبارت
+                  "to be on the same page" را یاد بگیرید و جمله بسازید: "We’re
+                  on the same page about recycling."
+                </p>
+                <p>
+                  <strong>منابع:</strong> BBC Learning English, TED Talks,
+                  ESLPod, LingQ
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-book-reader mr-3 text-purple-600"></i> 45 دقیقه:
+              خواندن
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: تقویت درک مطلب و افزایش دایره لغات.
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('reading-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="reading-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>
+                    یک مقاله از <strong>The Guardian</strong> یا کتاب
+                    سطح‌بندی‌شده (مثل <strong>Oxford Bookworms سطح 5</strong>)
+                    بخوانید.
+                  </li>
+                  <li>
+                    لغات ناآشنا را علامت بزنید و معانی را در
+                    <strong>Cambridge Dictionary</strong> چک کنید.
+                  </li>
+                  <li>20 دقیقه برای خواندن و یادداشت نکات اصلی صرف کنید.</li>
+                  <li>15 دقیقه خلاصه‌ای 50-100 کلمه‌ای بنویسید.</li>
+                  <li>
+                    10 دقیقه سوالاتی درباره متن طرح کنید (مثل: "هدف نویسنده
+                    چیست؟") و پاسخ دهید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> مقاله‌ای درباره تغییرات اقلیمی بخوانید
+                  و خلاصه کنید: "The article discusses the urgent need for
+                  renewable energy."
+                </p>
+                <p>
+                  <strong>منابع:</strong> The Guardian, Breaking News English,
+                  Penguin Readers
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-microphone mr-3 text-purple-600"></i> 45 دقیقه:
+              صحبت کردن
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: بهبود تلفظ و مکالمه روان.
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('speaking-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="speaking-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>
+                    10 دقیقه تلفظ را با اپ <strong>Elsa Speak</strong> یا
+                    <strong>Speechling</strong> تمرین کنید.
+                  </li>
+                  <li>
+                    15 دقیقه درباره موضوع روز (مثل سفر) 2-3 دقیقه صحبت کنید و
+                    ضبط کنید.
+                  </li>
+                  <li>
+                    10 دقیقه فایل ضبط‌شده را گوش کنید و اشتباهات تلفظ یا گرامری
+                    را اصلاح کنید.
+                  </li>
+                  <li>
+                    20 دقیقه با یک شریک زبانی در <strong>italki</strong> یا
+                    <strong>Tandem</strong> مکالمه کنید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> عبارت "It goes without saying" را تمرین
+                  کنید: "It goes without saying that education is key."
+                </p>
+                <p>
+                  <strong>منابع:</strong> italki, Elsa Speak, IELTS Speaking
+                  Topics
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-semibold text-gray-800 flex items-center">
+              <i class="fas fa-edit mr-3 text-purple-600"></i> 15 دقیقه: نوشتن و
+              مرور
+            </h3>
+            <p class="mt-2 text-gray-600 text-lg">
+              هدف: تقویت مهارت نوشتن و مرور مطالب.
+            </p>
+            <div class="mt-4">
+              <button
+                onclick="toggleDetails('writing-details')"
+                class="toggle-btn text-purple-600 font-medium"
+              >
+                دستورالعمل کامل <i class="fas fa-chevron-down ml-1"></i>
+              </button>
+              <div id="writing-details" class="hidden mt-4 text-gray-700">
+                <h4 class="text-lg font-semibold">مراحل:</h4>
+                <ul class="list-disc pr-6 space-y-3">
+                  <li>
+                    10 دقیقه یک پاراگراف 100-150 کلمه‌ای درباره موضوع روز
+                    بنویسید.
+                  </li>
+                  <li>از لغات و گرامر جدید روز استفاده کنید.</li>
+                  <li>متن را با <strong>Grammarly</strong> بررسی کنید.</li>
+                  <li>
+                    5 دقیقه لغات و نکات گرامری روز را در
+                    <strong>Anki</strong> مرور کنید.
+                  </li>
+                </ul>
+                <p class="mt-3">
+                  <strong>مثال:</strong> درباره محیط زیست بنویسید: "Using
+                  renewable energy can significantly reduce carbon emissions."
+                </p>
+                <p>
+                  <strong>منابع:</strong> Grammarly, ProWritingAid, CAE Writing
+                  Tasks
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="weekly" class="hidden animate-fadeInUp">
+        <h2
+          class="text-3xl font-bold text-purple-800 border-b-4 border-purple-200 pb-3 mb-8"
+        >
+          برنامه هفتگی
+        </h2>
+        <table class="w-full border-collapse text-center">
+          <thead>
+            <tr
+              class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white"
+            >
+              <th class="p-4">زمان</th>
+              <th class="p-4">روزهای 1-6</th>
+              <th class="p-4">روز 7 (مرور)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-gray-50">
+              <td class="p-4">30 دقیقه</td>
+              <td>واژگان + گرامر</td>
+              <td>مرور لغات و گرامر با Anki</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-4">45 دقیقه</td>
+              <td>گوش دادن (پادکست/TED)</td>
+              <td>TED Talk و خلاصه‌نویسی</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-4">45 دقیقه</td>
+              <td>خواندن (مقاله/کتاب)</td>
+              <td>مقاله طولانی و سوالات تحلیلی</td>
+            </tr>
+            <tr class="bg-white">
+              <td class="p-4">45 دقیقه</td>
+              <td>صحبت کردن (مکالمه/تلفظ)</td>
+              <td>ارائه 5 دقیقه‌ای ضبط‌شده</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-4">15 دقیقه</td>
+              <td>نوشتن + مرور</td>
+              <td>مقاله 200 کلمه‌ای</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="resources" class="hidden animate-fadeInUp">
+        <h2
+          class="text-3xl font-bold text-purple-800 border-b-4 border-purple-200 pb-3 mb-8"
+        >
+          منابع پیشنهادی
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-xl font-semibold">کتاب‌ها</h3>
+            <ul class="list-disc pr-6 mt-2 space-y-2">
+              <li>
+                English Vocabulary in Use (Upper-Intermediate to Advanced)
+              </li>
+              <li>English Grammar in Use (Advanced)</li>
+              <li>Objective Advanced (CAE)</li>
+              <li>Destination C1 & C2</li>
+            </ul>
+          </div>
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-xl font-semibold">اپلیکیشن‌ها</h3>
+            <ul class="list-disc pr-6 mt-2 space-y-2">
+              <li>Anki (فلش‌کارت)</li>
+              <li>italki (مکالمه)</li>
+              <li>Elsa Speak (تلفظ)</li>
+              <li>LingQ (گوش دادن و خواندن)</li>
+            </ul>
+          </div>
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-xl font-semibold">وب‌سایت‌ها</h3>
+            <ul class="list-disc pr-6 mt-2 space-y-2">
+              <li>BBC Learning English</li>
+              <li>Perfect English Grammar</li>
+              <li>Breaking News English</li>
+              <li>Flo-Joe (تمرینات CAE)</li>
+            </ul>
+          </div>
+          <div class="card bg-gray-50 p-6 rounded-2xl shadow-lg">
+            <h3 class="text-xl font-semibold">یوتیوب</h3>
+            <ul class="list-disc pr-6 mt-2 space-y-2">
+              <li>English with Lucy</li>
+              <li>English Addict with Mr Steve</li>
+              <li>BBC Learning English</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="hidden animate-fadeInUp">
+        <h2
+          class="text-3xl font-bold text-purple-800 border-b-4 border-purple-200 pb-3 mb-8"
+        >
+          پیش‌بینی پیشرفت
+        </h2>
+        <div class="space-y-6">
+          <p class="text-lg">
+            <strong>0-3 ماه:</strong> تسلط به سطح B2، بهبود گرامر و واژگان.
+          </p>
+          <p class="text-lg">
+            <strong>4-8 ماه:</strong> حرکت به سمت C1، مکالمه روان‌تر و درک متون
+            پیچیده.
+          </p>
+          <p class="text-lg">
+            <strong>9-12 ماه:</strong> رسیدن به C1، توانایی مکالمه و نوشتن
+            پیشرفته.
+          </p>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="progressFill"
+              style="width: 0%"
+            ></div>
+          </div>
+          <p class="text-center text-gray-600" id="progressText">پیشرفت: 0%</p>
+          <button
+            onclick="updateProgress()"
+            class="btn-primary text-white px-6 py-3 rounded-full mx-auto block"
+          >
+            به‌روزرسانی پیشرفت
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-gradient-to-r from-purple-900 to-indigo-800 text-white py-6 text-center"
+    >
+      <p class="text-lg">طراحی شده با عشق و خلاقیت برای یادگیری زبان شما ❤️</p>
+    </footer>
+
+    <script>
+      function showSection(sectionId) {
+        document
+          .querySelectorAll("section")
+          .forEach((sec) => sec.classList.add("hidden"));
+        document.getElementById(sectionId).classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleDetails(id) {
+        const element = document.getElementById(id);
+        element.classList.toggle("hidden");
+        const btn = element.previousElementSibling;
+        btn.querySelector("i").classList.toggle("fa-chevron-down");
+        btn.querySelector("i").classList.toggle("fa-chevron-up");
+      }
+
+      let progress = 0;
+      function updateProgress() {
+        progress = Math.min(progress + 10, 100);
+        document.getElementById("progressFill").style.width = `${progress}%`;
+        document.getElementById(
+          "progressText"
+        ).textContent = `پیشرفت: ${progress}%`;
+      }
+
+      showSection("daily");
+    </script>
+  </body>
+</html>
